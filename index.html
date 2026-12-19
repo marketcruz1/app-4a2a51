@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Momentum">
+<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<title>Momentum</title>
+<style>
+  :root {
+    --bg: #f4f6f5; --card: #ffffff; --text: #17201b; --muted: #66706a; --line: #e3e8e5;
+    --green: #107a46; --green-bg: #e3f4ea; --amber: #a35b00; --amber-bg: #fdf0dc;
+    --red: #c0322b; --red-bg: #fbe7e5; --blue: #1f5fbf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111513; --card: #1b211e; --text: #e9eeeb; --muted: #9aa49e; --line: #2b332f;
+      --green: #4cc98a; --green-bg: #173326; --amber: #f0b45a; --amber-bg: #3a2a12;
+      --red: #ff7b72; --red-bg: #3d1d1b; --blue: #7fb0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 28px);
+    max-width: 560px; margin-inline: auto;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 2px 14px; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.5px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);
+       margin: 22px 4px 8px; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+          border: 1px solid var(--line); }
+  .signal { text-align: center; padding: 22px 16px; }
+  .signal .big { font-size: 34px; font-weight: 800; letter-spacing: .5px; margin: 2px 0 4px; }
+  .signal.buy { background: var(--green-bg); border-color: transparent; }
+  .signal.buy .big { color: var(--green); }
+  .signal.wait { background: var(--amber-bg); border-color: transparent; }
+  .signal.wait .big { color: var(--amber); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .days { font-size: 40px; font-weight: 800; line-height: 1; }
+  .today { background: var(--red-bg); border-color: transparent; }
+  .today .title { color: var(--red); font-weight: 800; font-size: 20px; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { padding: 11px 0; border-top: 1px solid var(--line); }
+  ul.list li:first-child { border-top: 0; padding-top: 2px; }
+  .tk { font-weight: 700; font-size: 17px; }
+  .name { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; }
+  .right { text-align: right; white-space: nowrap; }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.amber { background: var(--amber-bg); color: var(--amber); }
+  .pill.red { background: var(--red-bg); color: var(--red); }
+  .order { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .order:first-of-type { border-top: 0; }
+  .verb { min-width: 74px; font-weight: 800; font-size: 13px; padding: 3px 0; border-radius: 8px; text-align: center; }
+  .verb.sell { background: var(--red-bg); color: var(--red); }
+  .verb.buy { background: var(--green-bg); color: var(--green); }
+  .verb.keep { background: var(--line); color: var(--muted); }
+  details summary { cursor: pointer; color: var(--blue); font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary { margin-bottom: 8px; }
+  button, .btn { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 16px;
+                 background: var(--green); color: #fff; width: 100%; }
+  button.ghost { background: transparent; color: var(--blue); width: auto; padding: 6px 4px; }
+  input { font: inherit; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+          background: var(--bg); color: var(--text); margin: 10px 0; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: var(--bg); padding: 2px 6px;
+         border-radius: 6px; word-break: break-all; }
+  .warn { background: var(--amber-bg); color: var(--amber); border-color: transparent; font-size: 14px; }
+  .center { text-align: center; }
+  .rank { color: var(--muted); width: 22px; display: inline-block; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 22px; line-height: 1.5; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Momentum</h1>
+  <button class="ghost" id="recargar" aria-label="Actualizar">↻ Actualizar</button>
+</header>
+
+<div id="cargando" class="card center muted">Cargando…</div>
+
+<div id="pedirClave" class="card hidden">
+  <b>Falta tu clave</b>
+  <p class="small muted">Abre la app con el enlace del código QR (en el PC: <code>python panel/configurar_movil.py --enlace</code>),
+    o pega aquí la clave (lo que va después de <code>#k=</code> en el enlace).</p>
+  <input id="claveInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega tu clave">
+  <button id="guardarClave">Guardar</button>
+  <p id="errorClave" class="small" style="color:var(--red)"></p>
+</div>
+
+<main id="app" class="hidden"></main>
+
+<footer>
+  Solo informativo. Esta app no compra ni vende nada: las órdenes las pones tú en IBKR.<br>
+  No es una recomendación de inversión: aplica una regla mecánica y el pasado no garantiza el futuro.
+</footer>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf2 = new Intl.NumberFormat("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const nf4 = new Intl.NumberFormat("es-ES", {maximumFractionDigits: 4});
+const usd = (x) => nf2.format(x) + " $";
+const eur = (x) => nf2.format(x) + " €";
+const pct = (x, d = 1) => x == null || isNaN(x) ? "—" :
+  (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toLocaleString("es-ES", {minimumFractionDigits: d, maximumFractionDigits: d}) + " %";
+const cls = (x) => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+const fecha = (iso, opts = {weekday: "long", day: "numeric", month: "long"}) =>
+  new Date(iso + "T12:00:00").toLocaleDateString("es-ES", opts);
+
+const CLAVE_LS = "momentum_clave";
+
+function claveDesdeEnlace() {
+  const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  if (m) localStorage.setItem(CLAVE_LS, m[1]);
+  return localStorage.getItem(CLAVE_LS);
+}
+
+function b64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function b64url(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); return b64(s + "=".repeat((4 - s.length % 4) % 4)); }
+
+async function descifrar(sobre, clave) {
+  const k = await crypto.subtle.importKey("raw", b64url(clave), "AES-GCM", false, ["decrypt"]);
+  const plano = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(sobre.iv)}, k, b64(sobre.ct));
+  return JSON.parse(new TextDecoder().decode(plano));
+}
+
+function mostrarPedirClave(error) {
+  $("#cargando").classList.add("hidden");
+  $("#app").classList.add("hidden");
+  $("#pedirClave").classList.remove("hidden");
+  $("#errorClave").textContent = error || "";
+}
+
+async function cargar() {
+  const clave = claveDesdeEnlace();
+  if (!clave) return mostrarPedirClave();
+  $("#cargando").classList.remove("hidden");
+  let sobre;
+  try {
+    const r = await fetch("datos.enc?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    sobre = await r.json();
+  } catch (e) {
+    $("#cargando").innerHTML = "No pude descargar los datos. ¿Tienes conexión?<br><span class='small'>" + esc(e.message) + "</span>";
+    return;
+  }
+  let d;
+  try { d = await descifrar(sobre, clave); }
+  catch (e) { return mostrarPedirClave("Esa clave no abre los datos. Vuelve a abrir el enlace del QR."); }
+  pintar(d);
+}
+
+function filaOrden(verbo, clase, html) {
+  return `<div class="order"><span class="verb ${clase}">${verbo}</span><div>${html}</div></div>`;
+}
+
+function bloqueOrdenes(d) {
+  const o = d.ordenes; let h = "";
+  for (const x of o.vender) h += filaOrden("VENDE", "sell",
+    `<b>${esc(x.t)}</b>: todas tus acciones (${nf4.format(x.n)})<br><span class="small muted">recibirás ≈ ${usd(x.usd)}</span>`);
+  if (o.mantener.length) h += filaOrden("NO TOCAR", "keep", o.mantener.map(t => `<b>${esc(t)}</b>`).join(", ") +
+    `<br><span class="small muted">siguen en el top 5</span>`);
+  for (const x of o.comprar) h += filaOrden("COMPRA", "buy",
+    `<b>${esc(x.t)}</b> por ≈ <b>${usd(x.usd)}</b> <span class="muted">(≈ ${eur(x.eur)})</span><br>` +
+    `<span class="small muted">${esc(x.nombre)} · ≈ ${nf4.format(x.n)} acciones a ${usd(x.precio)}</span>`);
+  if (!o.vender.length && !o.comprar.length)
+    h += `<p>${d.senal.comprar ? "Todo está en su sitio: <b>no hay que hacer nada</b>." : "Señal ESPERAR y sin acciones: <b>quédate en efectivo</b>."}</p>`;
+  if (o.sin_efectivo) h += `<p class="small" style="color:var(--amber)">No tienes efectivo apuntado para comprar: ponlo en el panel del PC.</p>`;
+  if (o.vender.length || o.comprar.length)
+    h += `<p class="small muted">Comisiones estimadas ≈ ${usd(o.comisiones)} (ya descontadas). En IBKR puedes comprar por importe en dólares.</p>`;
+  return h;
+}
+
+function pintar(d) {
+  const s = d.senal, c = d.cambio, cart = d.cartera;
+  const horas = (Date.now() - new Date(d.generado.replace(" ", "T"))) / 36e5;
+  let h = "";
+
+  if (horas > 60) h += `<div class="card warn">Estos datos son del ${esc(d.generado)}. Si no se actualizan, revisa que el PC se haya encendido.</div>`;
+
+  // Señal
+  h += `<div class="card signal ${s.comprar ? "buy" : "wait"}">
+    <div class="small muted">Filtro del mercado (Nasdaq 100, 12 meses)</div>
+    <div class="big">${s.comprar ? "COMPRAR" : "ESPERAR"}</div>
+    <div>${s.comprar ? "El Nasdaq 100 sube" : "El Nasdaq 100 baja"} <b>${pct(s.r12)}</b> en 12 meses</div>
+    <div class="small muted" style="margin-top:4px">${s.comprar ? "Se invierte en las 5 acciones del mes." : "La regla dice estar en efectivo."}</div>
+  </div>`;
+
+  // Cambio
+  if (c.faltan === 0) {
+    h += `<div class="card today"><div class="title">🔔 HOY toca cambio</div>
+      <div class="small muted" style="margin:2px 0 8px">Pon las órdenes en IBKR con la bolsa abierta (15:30–22:00 en España).</div>
+      ${bloqueOrdenes(d)}
+      <p class="small muted">Después, en el panel del PC, pulsa «Ya he hecho estas operaciones».</p></div>`;
+  } else {
+    h += `<div class="card"><div class="row">
+        <div><div class="small muted">Próximo cambio</div><b>${esc(fecha(c.fecha))}</b>
+          <div class="small muted">Hasta entonces no hay que hacer nada.</div></div>
+        <div class="right"><div class="days">${c.faltan}</div><div class="small muted">${c.faltan === 1 ? "día" : "días"}</div></div>
+      </div>
+      <details style="margin-top:12px"><summary>Ver qué tocaría si fuera hoy</summary>
+        <p class="small muted" style="margin-top:0">Es solo un avance: la lista puede cambiar hasta el ${esc(fecha(c.fecha, {day: "numeric", month: "long"}))}.</p>
+        ${bloqueOrdenes(d)}</details></div>`;
+  }
+
+  // Mis acciones
+  h += `<h2>Mis acciones</h2><div class="card">`;
+  if (cart.acciones.length) {
+    h += `<div class="row" style="margin-bottom:8px"><div><div class="small muted">Valor total</div>
+      <div style="font-size:24px;font-weight:800">${eur(cart.total_eur)}</div></div>
+      <div class="right small muted">Efectivo<br><b style="color:var(--text)">${eur(cart.efectivo_eur)}</b></div></div><ul class="list">`;
+    for (const a of cart.acciones) {
+      h += `<li class="row"><div style="min-width:0"><span class="tk">${esc(a.t)}</span>
+          ${a.en_top ? "" : ` <span class="pill amber">fuera del top 5</span>`}
+          <div class="name">${esc(a.nombre)} · ${eur(a.valor_eur)}</div></div>
+        <div class="right"><div class="${cls(a.dia)}" style="font-weight:700">${pct(a.dia)}</div>
+          <div class="small ${cls(a.mes)}">${pct(a.mes)} este mes</div></div></li>`;
+    }
+    h += `</ul><p class="small muted" style="margin-bottom:0">% grande: último día de bolsa. % pequeño: desde el último cambio.</p>`;
+  } else {
+    h += `<p style="margin:0">Aún no tienes acciones apuntadas.</p><p class="small muted" style="margin-bottom:0">Efectivo apuntado: ${eur(cart.efectivo_eur)}. Cuando compres, pulsa en el panel del PC «Ya he hecho estas operaciones» y aparecerán aquí.</p>`;
+  }
+  h += `</div>`;
+
+  // Ranking
+  h += `<h2>Ranking del mes (subida de 12 a 1 mes)</h2><div class="card"><ul class="list">`;
+  d.top.forEach((x, i) => {
+    h += `<li class="row"><div style="min-width:0"><span class="rank">${i + 1}.</span><span class="tk">${esc(x.t)}</span>
+        ${x.top ? ` <span class="pill green">top 5</span>` : ""}<div class="name" style="margin-left:22px">${esc(x.nombre)}</div></div>
+      <div class="right ${cls(x.mom)}" style="font-weight:600">${pct(x.mom, 0)}</div></li>`;
+  });
+  h += `</ul></div>`;
+
+  // Avisos
+  h += `<h2>Avisos en el iPhone</h2><div class="card small">
+    En la app <b>ntfy</b>, suscríbete a este canal (secreto, no lo compartas):
+    <div class="row" style="margin-top:8px"><code id="tema">${esc(d.tema)}</code><button class="ghost" id="copiar">Copiar</button></div></div>`;
+
+  h += `<p class="small muted center">Actualizado: ${esc(d.generado)} · cierre del ${esc(fecha(d.datos_hasta, {day: "numeric", month: "short"}))} · 1 € = ${nf4.format(d.eurusd)} $</p>`;
+
+  $("#app").innerHTML = h;
+  $("#cargando").classList.add("hidden");
+  $("#pedirClave").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  $("#copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(d.tema); $("#copiar").textContent = "¡Copiado!"; } catch (e) {}
+  };
+}
+
+$("#guardarClave").onclick = () => {
+  const v = $("#claveInput").value.trim().replace(/^.*#k=/, "");
+  if (!v) return;
+  localStorage.setItem(CLAVE_LS, v);
+  cargar();
+};
+$("#recargar").onclick = () => cargar();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
+cargar();
+</script>
+</body>
+</html>
